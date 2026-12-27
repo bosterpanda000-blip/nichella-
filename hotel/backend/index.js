@@ -12,8 +12,7 @@ import { MEAL_PLANS, TOURISM_PER_NIGHT, EXEMPT_NATIONALITY, r2, TAX, HOURLY, SER
 const app = express();
 app.use((q, s, n) => { console.log(q.method, q.originalUrl); n(); });
 app.use(cors({
-  origin: ['http://localhost:5173', 'https://hotel-cyan-nine.vercel.app'],
-  credentials: true
+  origin: ['http://localhost:5173', 'https://nichella.vercel.app']
 }));
 
 app.use(express.json());
