@@ -92,3 +92,6 @@ h1,h2 { font-family:var(--display); font-weight:400; }
 
 /* keep plain service boxes at their normal height beside photo cards */
 .services label.check:not(.facility-pick) { align-self:flex-start; }
+.booking-form fieldset.services { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.services label.facility-pick:has(img[src$="/0.jpg"]) { grid-column-start:1; }
+@media (max-width:700px) { .booking-form fieldset.services { grid-template-columns:repeat(2,minmax(0,1fr)); } }
