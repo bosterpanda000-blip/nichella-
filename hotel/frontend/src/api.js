@@ -4,8 +4,9 @@ export const setToken = (t) => (t ? localStorage.setItem(KEY, t) : localStorage.
 export const clearToken = () => localStorage.removeItem(KEY);
 let unauthorizedHandler = null;
 export const setUnauthorizedHandler = (fn) => { unauthorizedHandler = fn; };
-const BASE = import.meta.env.VITE_API_URL || '/api';
-
+const BASE = (import.meta.env.VITE_API_URL || '')
+  .replace(/\/+$/, '')
+  .replace(/\/api$/, '') + '/api';
 async function req(path, { method = 'GET', body } = {}) {
   const res = await fetch(BASE + path, {
     method,
