@@ -41,15 +41,7 @@ export default function RoomTariff({ notify }) {
         <div><b>{money(m.revpar)}</b><span>RevPAR</span></div>
         <div><b>{m.sold} / {m.available}</b><span>Rooms sold / available</span></div>
       </div>
-      <section className="panel">
-        <header><h2>Calculation for {m.date}</h2></header>
-        <ul className="plain-list">
-          <li><b>Occupancy</b> = rooms sold ÷ rooms available × 100 = {m.sold} ÷ {m.available} × 100 = <b>{m.occupancy}%</b></li>
-          <li><b>ADR</b> (average daily rate) = room revenue ÷ rooms sold = {money(m.revenue)} ÷ {m.sold} = <b>{money(m.adr)}</b></li>
-          <li><b>RevPAR</b> (revenue per available room) = room revenue ÷ rooms available = {money(m.revenue)} ÷ {m.available} = <b>{money(m.revpar)}</b>, which also equals ADR × occupancy.</li>
-        </ul>
-        <small>Rooms available excludes rooms that are Out of Order. Room revenue counts the room rate only (no meals or tax).</small>
-      </section>
+      
     </>
   );
 }

@@ -19,7 +19,7 @@ app.use(cors({
 app.use(express.json());
 app.use('/api/auth', authRouter);
 app.use('/api', requireAuth);   // protects all routes below
-app.use('/api', hotelRouter);   // folio, tariff, 
+app.use('/api', hotelRouter);   // folio, night audit, tariff, incidents
 
 const LIVE = ['Reserved', 'In-house'];
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;

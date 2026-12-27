@@ -78,53 +78,18 @@ const Reservation = model('Reservation', new Schema({
     default: '12:00' },          // HH:MM
     
   services: {
-    breakfast:
-     { type: Boolean,
-       default: false },
-
-    lunch:
-     { type: Boolean, 
-      default: false },
-
-    dinner: 
-    { type: Boolean,
-       default: false },
-
-    airport:
-     { type: Boolean,
-       default: false },
-
-    laundry:
-     { type: Boolean, 
-      default: false },
-
-    pool: 
-    { type: Boolean,
-       default: false },
-
-    beach:
-     { type: Boolean, 
-      default: false },
-
-    restaurant:
-     { type: Boolean,
-       default: false },
-
-    tikiBar: 
-    { type: Boolean,
-       default: false },
-
-    spa:
-     { type: Boolean,
-       default: false },
-
-    sunset: 
-    { type: Boolean,
-       default: false },
-
-    waterSports:
-     { type: Boolean, 
-      default: false }
+    breakfast: { type: Boolean, default: false },
+    lunch: { type: Boolean, default: false },
+    dinner: { type: Boolean, default: false },
+    airport: { type: Boolean, default: false },
+    laundry: { type: Boolean, default: false },
+    pool: { type: Boolean, default: false },
+    beach: { type: Boolean, default: false },
+    restaurant: { type: Boolean, default: false },
+    tikiBar: { type: Boolean, default: false },
+    spa: { type: Boolean, default: false },
+    sunset: { type: Boolean, default: false },
+    waterSports: { type: Boolean, default: false }
   },
 
 

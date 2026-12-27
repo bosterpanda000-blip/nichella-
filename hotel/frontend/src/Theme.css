@@ -1,0 +1,91 @@
+/* Nichella lagoon theme: colours taken from the room photos */
+:root {
+  --ink:#0d3b47; --ink-2:#0f97a8; --saffron:#d6b36a; --jade:#0f97a8; --brick:#c4574a;
+  --paper:#eef7f6; --card:#fff; --line:#d9ebe8; --muted:#5d7a7f;
+  --sand:#f4e9d8; --lagoon:linear-gradient(165deg,#14aabd,#0b6f86 60%,#0d3b47);
+  --display:'Marcellus', Georgia, serif; --body:'Nunito Sans','Segoe UI',system-ui,sans-serif;
+}
+body { background: radial-gradient(circle at 0 0,#fbf4e8,var(--paper) 45%) fixed; color:var(--ink); }
+h1,h2 { font-family:var(--display); font-weight:400; }
+
+/* page banner: a different photo per page */
+.page-head { --img:url(/rooms/ocean.jpg); min-height:190px; display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start;
+  padding:26px 30px; margin-bottom:26px; border-radius:90px 18px 18px 18px; color:#fff;
+  background:linear-gradient(90deg,rgba(9,52,63,.88),rgba(9,52,63,.15)),var(--img) center/cover; }
+.page-head h1 { color:#fff; font-size:2.4rem; margin:0; }
+.page-head p { color:#e6f6f5; margin:4px 0 0; }
+.main[data-view=rooms] .page-head { --img:url(/rooms/sea.jpg); }
+.main[data-view=reservations] .page-head { --img:url(/rooms/family.jpg); }
+.main[data-view=book] .page-head { --img:url(/rooms/honeymoon.jpg); }
+.main[data-view=home] .page-head { --img:url(/layout.jpg); }
+.main[data-view=history] .page-head { --img:url(/rooms/twin.jpg); }
+.main[data-view=pms] .page-head { --img:url(/rooms/garden.jpg); }
+.main[data-view=folio] .page-head { --img:url(/rooms/single.jpg); }
+.main[data-view=tariff] .page-head { --img:url(/rooms/presidential.jpg); }
+
+/* cards, controls */
+.panel, .form { border:0; border-radius:24px; box-shadow:0 14px 34px -22px rgba(13,59,71,.45); }
+.panel h2, .section-title { color:var(--ink); }
+.btn { border-radius:999px; background:var(--ink-2); border-color:var(--ink-2); color:#fff; }
+.btn:hover:not(:disabled) { background:var(--ink); border-color:var(--ink); }
+.btn.ghost { background:transparent; color:var(--ink); }
+.btn.ghost:hover:not(:disabled) { color:#fff; }
+.btn.plain { background:var(--sand); border-color:var(--sand); color:var(--ink); }
+.btn.danger { background:transparent; border-color:var(--brick); color:var(--brick); }
+.btn.danger:hover { background:var(--brick); color:#fff; }
+.form input, .form select, .search, .booking-form input, .booking-form select, .auth-form input { border-radius:999px; border:1px solid var(--line); background:#f8fcfb; padding:10px 16px; }
+.tabs, .seg { display:flex; flex-wrap:wrap; gap:8px; border:0; background:none; }
+.tabs button, .seg button { border:1px solid var(--line); border-radius:999px; background:#fff; padding:8px 16px; color:var(--ink); }
+.tabs button.on, .seg button.on { background:var(--ink); border-color:var(--ink); color:#fff; }
+
+/* tables become separate row cards */
+.table-wrap { background:none; border:0; box-shadow:none; }
+.table-wrap table { border-collapse:separate; border-spacing:0 8px; background:none; }
+.table-wrap th { background:none; border:0; color:var(--muted); text-align:left; }
+.table-wrap td { background:#fff; border:0; padding-top:14px; padding-bottom:14px; }
+.table-wrap td:first-child { border-radius:16px 0 0 16px; box-shadow:inset 4px 0 var(--saffron); }
+.table-wrap td:last-child { border-radius:0 16px 16px 0; }
+
+/* today figures and room cards */
+.ledger { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; background:none; border:0; box-shadow:none; }
+.ledger div { background:#fff; border:0; border-bottom:5px solid var(--ink-2); border-radius:24px 24px 8px 8px; padding:18px; }
+.ledger div:nth-child(even) { background:var(--sand); border-bottom-color:var(--saffron); }
+.ledger b { font-family:var(--display); font-weight:400; }
+.hero { border-radius:18px 90px 18px 18px; }
+.key-tag { border-radius:90px 90px 18px 18px; overflow:hidden; }
+.tag-hole { display:none; }
+.pick { border-radius:24px; overflow:hidden; }
+
+/* extra services with facility photos */
+.services { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; border:0; padding:0; }
+.services legend { font:400 1.3rem var(--display); margin-bottom:8px; }
+.services label.check { display:flex; flex-direction:row; flex-wrap:wrap; align-content:flex-start; align-items:center; gap:8px; border:2px solid var(--line); border-radius:18px; padding:10px; background:#fff; cursor:pointer; }
+.services label.check input { width:auto; margin:0; accent-color:var(--ink-2); }
+.services label.check:has(input:checked) { border-color:var(--ink-2); background:#e4f5f3; }
+.services .facility-pick img { width:100%; height:90px; object-fit:cover; border-radius:10px; }
+
+/* floating lagoon sidebar, menu as tiles */
+.side { background:var(--lagoon); color:#fff; display:flex; flex-direction:column; overflow-y:auto; }
+.side .brand { margin:0 0 8px; padding:0 !important; flex-direction:row !important; flex-wrap:wrap; }
+.brand img { order:-1; width:44%; height:52px; object-fit:contain; background:#fff; border-radius:12px; padding:4px; }
+.brand-name { width:100%; }
+.brand b { font-size:1.3rem; font-weight:400; }
+.brand small { color:var(--sand); display:block; }
+.side nav { display:grid; grid-template-columns:1fr 1fr; gap:8px; align-content:start; margin-bottom:16px; }
+.side nav .nav-label { grid-column:1/-1; text-align:left; color:var(--sand); }
+.side nav button { min-height:58px; text-align:center; border:1px solid rgba(255,255,255,.25); border-radius:18px; background:rgba(255,255,255,.1); color:#fff; padding:8px 6px; font-size:.9rem; line-height:1.25; }
+.side nav button:hover { background:rgba(255,255,255,.22); }
+.side nav button.on { background:var(--sand); color:var(--ink); border-color:var(--sand); font-weight:700; }
+.side-user { position:static; margin-top:auto; border-color:rgba(255,255,255,.3); }
+.side-user small, .side-user .link { color:var(--sand); }
+@media (min-width:901px) {
+  .shell { grid-template-columns:minmax(0,1fr) 290px; }
+  .side { margin:14px 14px 14px 0; height:calc(100vh - 28px); top:14px; border-radius:36px; padding:22px 18px; }
+  .confirm-bar { right:304px; }
+}
+.confirm-bar { background:var(--ink); }
+
+/* sign in: photo on the right, form on the left */
+@media (min-width:901px) { .auth-art { order:2; border-radius:120px 0 0 120px; overflow:hidden; } }
+.auth-card { background:#fff; border-radius:32px; padding:32px; box-shadow:0 20px 50px -28px rgba(13,59,71,.5); }
+.receipt h2 { color:var(--ink-2); }

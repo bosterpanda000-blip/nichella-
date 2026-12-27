@@ -74,24 +74,3 @@
 
 .booking-form .span3 { grid-column: span 3; }
 @media (max-width: 900px) { .booking-form .span3 { grid-column: 1 / -1; } }
-/* top navigation bar */
-.shell { display: block; min-height: 100vh; }
-.shell .side { position: sticky; top: 0; z-index: 10; height: auto; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 24px; overflow: visible; border-bottom: 3px solid var(--saffron); }
-.shell .side .brand { flex-direction: row !important; margin: 0 !important; padding: 0 !important; text-align: left !important; }
-.shell .side .brand img { height: 44px; width: auto; max-width: 90px; object-fit: contain; background: #fff; border-radius: 6px; padding: 3px; }
-.shell .brand-name b { font-size: 1.25rem; }
-.shell .side nav { order: 3; width: 100%; display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 4px; margin: 0; }
-.shell .side .nav-label { display: none; }
-.shell .side nav button { flex: none; white-space: nowrap; text-align: center; border: 0; border-radius: 99px; padding: 7px 16px; }
-.shell .side nav button.on { background: var(--saffron); color: var(--ink); }
-.shell .side-user { position: static; margin: 0 0 0 auto; display: flex; align-items: center; gap: 12px; border: 0; padding: 0; }
-.shell .side-user .link { margin: 0; }
-.shell .main { margin: 0 auto; }
-.shell .confirm-bar { left: 0; right: 0; }
-@media print { .shell .side { display: none; } }
-
-.auth-card .panel th, .auth-card .panel td { padding: 8px 6px; font-size: .85rem; }
-
-.mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.mini-grid figcaption { font-size: .8rem; padding: 6px 8px; }
-.layout-plan { width: 100%; border-radius: 12px; display: block; }

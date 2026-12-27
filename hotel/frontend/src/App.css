@@ -308,3 +308,14 @@ td.actions .btn { margin-left: 6px; }
 .facility { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .facility img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
 .facility figcaption { padding: 8px 12px; font-weight: 600; }
+/* sidebar on the right */
+@media (min-width: 901px) {
+  .shell { grid-template-columns: minmax(0, 1fr) 240px; }
+  .side { grid-column: 2; grid-row: 1; }
+  .main { grid-column: 1; grid-row: 1; }
+  .side nav button { text-align: right; border-left: 0; border-right: 3px solid transparent; }
+  .side nav button.on { border-right-color: var(--saffron); }
+  .nav-label { text-align: right; }
+  .confirm-bar { left: 0; right: 240px; }
+  .toast { right: auto; left: 24px; }
+}

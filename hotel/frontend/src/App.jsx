@@ -17,6 +17,7 @@ import RoomTariff from './Components/RoomTariff.jsx';
 
 import './App.css';
 import './Pages.css';
+import './theme.css';
 
 // [id, label, component] — grouped for the sidebar
 const GROUPS = [
@@ -117,7 +118,7 @@ const openFolio = id => { setFolioId(id); setView('folio'); };
         </div>
       </aside>
 
-      <main className="main">
+      <main className="main" data-view={view}>
         {offline && (
           <div className="banner">
             Can’t reach the server. Start the backend (<code>node index.js</code>) and make sure MongoDB is running, then <button className="link" onClick={reload}>try again</button>.

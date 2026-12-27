@@ -6,6 +6,7 @@ import { NATIONALITIES } from './Nationalities.js';
 
 const TAX = 0.16; // keep in sync with backend
 const SEARCH_KEYS = ['checkIn', 'checkOut', 'checkInTime', 'checkOutTime'];
+const FACILITY = { pool: 0, beach: 1, restaurant: 2, tikiBar: 3, spa: 4, sunset: 5, waterSports: 6 };
 const BLANK_SERVICES = {}; // filled as boxes are ticked
 
 export default function Booking({ reload, notify, go }) {
@@ -91,7 +92,8 @@ export default function Booking({ reload, notify, go }) {
           <fieldset className="span4 services">
             <legend>Extra services</legend>
             {Object.entries(pricing.services).map(([k, s]) => (
-              <label key={k} className="check">
+              <label key={k} className={FACILITY[k] !== undefined ? 'check facility-pick' : 'check'}>
+                {FACILITY[k] !== undefined && <img src={`/facilities/${FACILITY[k]}.jpg`} alt="" />}
                 <input type="checkbox" checked={!!form.services[k]} onChange={() => toggle(k)} />
                 {s.label} <small>{s.price ? money(s.price) + (s.per === 'day' ? ' / day' : '') : 'Included'}</small>
               </label>
