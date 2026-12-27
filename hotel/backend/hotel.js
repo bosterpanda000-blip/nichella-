@@ -1,4 +1,4 @@
-//  folio, night audit, tariff/KPIs and crisis log.
+
 // Mounted in index.js AFTER requireAuth, so every route here is protected.
 import express from 'express';
 import { Schema, model } from 'mongoose';
@@ -62,17 +62,7 @@ async function snapshot(date) {
   };
 }
 
-/* ---------- Room tariff & rate measurement ---------- */
-router.get('/tariff', h(async (q, s) => {
-  const date = isDate(q.query.date) ? q.query.date : today();
-  const rooms = await Room.find().lean();
-  const byType = {};
-  rooms.forEach(r => { (byType[r.type] ||= { type: r.type, rooms: 0, normal: r.rate }).rooms++; });
-  const types = Object.values(byType)
-    .map(t => ({ ...t, peak: Math.round(t.normal * PEAK_FACTOR) }))
-    .sort((a, b) => a.normal - b.normal);
-  s.json({ date, peakFactor: PEAK_FACTOR, meals: MEALS, types, metrics: await snapshot(date) });
-}));
+
 
 /* ---------- Guest folio ---------- */
 async function buildFolio(id) {

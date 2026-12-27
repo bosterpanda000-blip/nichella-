@@ -13,7 +13,7 @@ import HotelProfile from './Components/HotelProfile.jsx';
 import GuestHistory from './Components/guestHistory.jsx';
 import PmsStatus from './Components/PmsStatus.jsx';
 import GuestFolio from './Components/GuestFolio.jsx';
-import RoomTariff from './Components/RoomTariff.jsx';
+
 
 import './App.css';
 import './Pages.css';
@@ -34,7 +34,7 @@ const GROUPS = [
   ['Operations', [
     ['pms', 'PMS & Room Status', PmsStatus],
     ['folio', 'Guest Folio', GuestFolio],
-    ['tariff', 'Tariff & Rates', RoomTariff]
+   
   ]]
 ];
 const VIEWS = Object.fromEntries(GROUPS.flatMap(([, items]) => items).map(([id, , C]) => [id, C]));
