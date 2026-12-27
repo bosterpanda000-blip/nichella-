@@ -17,7 +17,7 @@ import RoomTariff from './Components/RoomTariff.jsx';
 
 import './App.css';
 import './Pages.css';
-import './theme.css';
+import './Theme.css';
 
 // [id, label, component] — grouped for the sidebar
 const GROUPS = [
